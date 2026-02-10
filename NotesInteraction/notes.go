@@ -94,11 +94,6 @@ func DeleteNotes(path string){
 	for _, line := range lines{
 		output+= line+"\n"
 	}
-	if lineToDelete==0{
-		output = ""
-	} else {
-		output= output[:len(output)-1]
-	}
 	err := os.WriteFile(path, []byte(output), 0644)
 	if err!=nil{
 		panic(err)
